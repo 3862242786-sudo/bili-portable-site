@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>使用文档 — BiliPortable</title>
+  <meta name="description" content="BiliPortable 使用文档：安装启动、登录方式、播放与弹幕、私信互动、隐私模式、液态玻璃材质设置以及更新中心与完整性校验说明。">
+  <meta name="theme-color" content="#f2f6fd">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="ambient" aria-hidden="true">
+    <span class="blob blob-a"></span><span class="blob blob-b"></span><span class="blob blob-c"></span><span class="blob blob-d"></span>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell glass-pill">
+      <a class="brand" href="index.html" aria-label="BiliPortable 首页">
+        <img src="assets/logo.svg" alt="" width="38" height="38">
+        <span class="brand-text"><span class="brand-name">BiliPortable</span><span class="brand-sub">Liquid Glass Desktop</span></span>
+      </a>
+      <span class="ver-badge">v1.2.27</span>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="index.html#glass">液态玻璃</a>
+        <a href="index.html#features">功能</a>
+        <a href="changelog.html">更新日志</a>
+        <a href="docs.html" class="active" aria-current="page">使用文档</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换到深色主题" title="切换到深色主题">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="assets/icons.svg#i-sun"></use></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="assets/icons.svg#i-moon"></use></svg>
+        </button>
+        <a class="btn btn-primary btn-sm nav-download" href="https://aka.doubaocdn.com/s/hUZv6HMHM1" download>
+          <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-download"></use></svg>下载
+        </a>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开导航菜单" aria-controls="mobileNav" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav glass-panel" id="mobileNav" aria-label="移动端导航">
+      <a href="index.html">首页 <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow"></use></svg></a>
+      <a href="index.html#glass">液态玻璃 <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow"></use></svg></a>
+      <a href="index.html#features">功能 <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow"></use></svg></a>
+      <a href="changelog.html">更新日志 <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow"></use></svg></a>
+      <a href="docs.html" class="active">使用文档 <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow"></use></svg></a>
+      <a class="btn btn-primary" href="https://aka.doubaocdn.com/s/hUZv6HMHM1" download>下载 Windows 便携版</a>
+    </nav>
+  </header>
+
+  <main class="site-main" id="main">
+    <div class="page-header">
+      <span class="kicker"><span class="kicker-dot"></span>DOCUMENTATION</span>
+      <h1>使用文档</h1>
+      <p>从第一次解压到更新校验，把 BiliPortable 的主要用法集中说明。文档适用于当前最新版本 v1.2.27。</p>
+    </div>
+
+    <div class="docs-layout">
+      <aside class="docs-sidebar glass-panel" aria-label="文档目录">
+        <div class="docs-sidebar-title">目录</div>
+        <nav class="docs-nav">
+          <a href="#install">安装与启动</a>
+          <a href="#login">账号与登录</a>
+          <a href="#playback">播放与弹幕</a>
+          <a href="#social">互动、私信与主页</a>
+          <a href="#discover">动态、直播与 Toy</a>
+          <a href="#privacy">隐私模式</a>
+          <a href="#appearance">外观与材质</a>
+          <a href="#update">更新与完整性校验</a>
+          <a href="#notes">注意事项</a>
+        </nav>
+      </aside>
+
+      <div class="doc-content">
+        <section class="doc-card glass-card" id="install">
+          <h2><span class="ico-box"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-box"></use></svg></span>安装与启动</h2>
+          <p>BiliPortable 是免安装的 Windows 便携版程序，不需要写入系统目录，也不需要管理员权限。</p>
+          <ul>
+            <li>把完整压缩包解压到任意目录，不要只复制单独的 <code>BiliPortable.exe</code>，程序还需要同目录下的资源文件夹。</li>
+            <li>双击 <code>BiliPortable.exe</code> 启动，窗口默认最大化，可自行还原或调整大小。</li>
+            <li>首次启动会出现六步初始设置向导：欢迎、界面主题、兴趣偏好、播放偏好、广告与性能、完成。完成配置后写入本机，下次不再弹出。</li>
+            <li>需要重新配置时，在「设置 → 外观 → 重新运行初始设置」打开向导；按 Esc 或完成即可退出。</li>
+            <li>登录态、设置、观看历史与更新日志保存在解压目录的 <code>data</code> / <code>.data</code> 中，更新程序文件时不会被删除。</li>
+          </ul>
+        </section>
+
+        <section class="doc-card glass-card" id="login">
+          <h2><span class="ico-box"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-user"></use></svg></span>账号与登录</h2>
+          <p>点击右上角「登录」可在扫码登录、密码登录、短信验证码登录和官方网页登录之间切换。</p>
+          <h3>密码与短信登录</h3>
+          <ul>
+            <li>密码只在主进程内存中做 RSA 加密提交，不保存到配置或日志；若账号被要求先验证手机号或邮箱，请改用短信登录或官方网页登录。</li>
+            <li>短信登录默认中国大陆区号 86，验证码 5 分钟内有效，同手机号有 60 秒发送冷却；验证码会话只保存在内存中。</li>
+            <li>密码与短信登录依赖极验安全验证窗口；若组件加载失败，可直接使用「官方网页登录（备用）」。</li>
+            <li>扫码成功后程序最多等待约 12 秒确认登录态；若提示「登录态写入超时」，请使用网页登录完成一次登录。</li>
+          </ul>
+          <h3>扫描浏览器缓存与导入旧版本</h3>
+          <ul>
+            <li>扫描器读取本机浏览器 Cookie 数据库，支持 Chrome、Edge、Brave、Opera、Vivaldi、Arc、QQ 浏览器、360 浏览器、搜狗、Cent、Yandex、Chromium 等 Chromium 内核浏览器，以及 Firefox；不会上传浏览器数据。</li>
+            <li>Chrome / Edge 127 及以上版本的 v20 应用绑定加密会阻止第三方进程直接解密，此时请使用扫码、密码、短信或官方网页登录；若数据库被占用，请完全退出对应浏览器后重试。</li>
+            <li>「导入其他老版本缓存」可扫描旧版 BiliPortable 的 Cookies 目录，也可选择 Cookies 数据库、cookies.txt 或 cookies.json；写入前会校验 SESSDATA，缺少则放弃写入。</li>
+          </ul>
+        </section>
+
+        <section class="doc-card glass-card" id="playback">
+          <h2><span class="ico-box"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-play"></use></svg></span>播放与弹幕</h2>
+          <h3>播放器</h3>
+          <ul>
+            <li>视频默认使用 DASH / MSE 高清流，按账号权限和视频源自动选择 4K、1080P60、1080P 等档位；DASH 不可用时回退 HTML5 MP4 直链。</li>
+            <li>支持清晰度切换、0.5x / 0.75x / 1x / 1.25x / 1.5x / 2x 倍速与记忆、自动播放和播放诊断；手动切换清晰度后，本次视频内不会被默认档位覆盖。</li>
+            <li>播放器侧栏显示 UP 主头像、名称、粉丝数、认证与签名，可直接关注或取关，并查看播放诊断日志。</li>
+            <li>地理限制、DRM、会员或账号权限限制无法靠第三方播放器绕过；诊断日志只用于定位播放链路。</li>
+          </ul>
+          <h3>弹幕与表情</h3>
+          <ul>
+            <li>弹幕支持滚动、顶部、底部三种样式；暂停时其他弹幕冻结，拖动进度后按新时间重新定位。</li>
+            <li>登录后可发送弹幕，可选样式与颜色；发送成功会立即在画面内回显并写入本地时间线，随后同步服务器弹幕编号。</li>
+            <li>鼠标移到弹幕上可停住并复制文字、点赞或取消点赞；自己发送的弹幕在两分钟内可撤回（B 站限制每天 3 次）。</li>
+            <li>评论、视频简介和弹幕支持渲染 B 站表情；评论与弹幕输入框支持按表情包分组搜索，选择后在输入框内直接渲染为表情图片。</li>
+          </ul>
+          <h3>广告识别与后台播放</h3>
+          <ul>
+            <li>广告拦截包含主进程 URL 拦截、网页内 fetch / XHR 数据清洗、DOM 清理与接口过滤；设置中可分别开关广告拦截、广告时段自动跳过和字幕关键词识别。</li>
+            <li>播放器下方提供广告工具：可读取播放器字段、章节和字幕关键词识别推广时段，也可手动标记起点与终点，点击时间标签即可跳转。</li>
+            <li>离开播放页或最小化主窗口后视频继续后台播放，应用内与桌面右下角出现悬浮球；点开为矩形控制窗，支持暂停 / 继续、收起、回到播放页，关闭会强制暂停并关闭视频。</li>
+          </ul>
+        </section>
+
+        <section class="doc-card glass-card" id="social">
+          <h2><span class="ico-box"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-message"></use></svg></span>互动、私信与主页</h2>
+          <ul>
+            <li>点赞、投币、收藏和关注需要登录后使用；收藏时选择已有收藏夹。B 站规则禁止 UP 主给自己的视频投币，属于正常业务限制。</li>
+            <li>评论支持「回复 @对方」与楼中楼按 root / parent 提交，发送失败会显示评论区关闭、需要验证码、内容重复或风控等原因；发送成功后自动刷新并展开所在楼层。</li>
+            <li>私信页左侧为会话列表（含未读数与最近消息摘要），右侧为聊天记录与输入框；支持文字、图片和视频分享卡片，打开会话后自动回执已读。</li>
+            <li>私信顶部「对方主页」进入应用内原生用户主页，不跳转到完整网页。</li>
+            <li>「我的主页」展示头像、等级、经验、粉丝 / 关注 / 投稿 / 获赞 / 硬币、签名与认证，并分页列出全部投稿及播放、弹幕、评论、点赞、投币、收藏、分享数据。</li>
+            <li>搜索框支持「综合 / 视频 / 用户」三个页签；用户结果可查看头像、昵称、等级、认证、粉丝数、投稿数和签名，并进入其主页或发私信。</li>
+            <li>「我的收藏」先显示收藏夹列表，点击收藏夹后在应用内分页加载视频，点击视频直接播放。</li>
+            <li>「投稿视频」使用当前登录态打开 B 站官方创作中心上传页，投稿流程与网页端一致。</li>
+          </ul>
+        </section>
+
+        <section class="doc-card glass-card" id="discover">
+          <h2><span class="ico-box"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-live"></use></svg></span>动态、直播与 Toy</h2>
+          <ul>
+            <li>动态、直播和 Toy 广场都是应用内原生页面。动态支持加载更多与九宫格图片、视频、直播间和转发内容；直播支持分区筛选，并在内置浏览器直播间观看。</li>
+            <li>完整网页在内置浏览器中打开，支持前进、后退、刷新、输入地址以及外部浏览器打开。</li>
+            <li>视频简介、评论、楼中楼、私信和动态中的 Toy 链接会自动识别并调用接口验证，显示 Toy 标题、作者与「已验证」标识；点击后带登录缓存在内置 webview 打开。</li>
+            <li>首页推荐支持网页式下滑自动加载更多，每次追加 30 条并自动去重，同时保留「换一换」清空刷新。</li>
+          </ul>
+        </section>
+
+        <section class="doc-card glass-card" id="privacy">
+          <h2><span class="ico-box"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-lock"></use></svg></span>隐私模式</h2>
+          <p>在「设置」中开启隐私模式后，客户端会切换到一套与日常账号隔离的浏览方式：</p>
+          <ul>
+            <li>首页推荐、直播推荐和 Toy 推荐改用独立游客会话请求，不读取账号喜好、本地兴趣和观看历史。</li>
+            <li>观看任何视频都不会写入客户端历史或 B 站官方历史；主进程与网页会话会拦截历史上报、播放心跳和追踪请求。</li>
+            <li>内置完整网页切换为独立游客会话，不共享登录缓存；顶栏显示「隐私模式」徽标，历史页只显示提示而不请求历史接口。</li>
+            <li>播放清晰度仍使用当前登录态，但所有历史上报与播放心跳都会被拦截；关闭隐私模式后恢复账号推荐与历史记录。</li>
+          </ul>
+          <div class="doc-callout"><strong>说明：</strong>隐私模式只影响推荐来源、历史写入与追踪请求，不会绕过账号权限或内容限制。</div>
+        </section>
+
+        <section class="doc-card glass-card" id="appearance">
+          <h2><span class="ico-box"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-glass"></use></svg></span>外观与材质</h2>
+          <ul>
+            <li>全客户端统一使用液态玻璃界面：顶栏、侧边栏、首页、播放页、设置、搜索、收藏、动态、直播、Toy、私信、个人主页、登录弹窗与初始向导。</li>
+            <li>设置 →「外观与材质」可切换浅色 / 深色主题，调整玻璃柔化程度（0–6px），以及整块面板液态折射、镜面高光和彩色光斑背景。</li>
+            <li>关闭液态折射后变成磨砂玻璃；每块面板由同一张 WebGL 画布在圆角边缘实时折射背景并轻微放大中心，指针悬停不会重建场景。</li>
+            <li>系统或显卡驱动不支持 WebGL 时，会自动降级为静态玻璃样式，其余功能不受影响；材质选项单独保存在本机。</li>
+          </ul>
+        </section>
+
+        <section class="doc-card glass-card" id="update">
+          <h2><span class="ico-box"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-update"></use></svg></span>更新与完整性校验</h2>
+          <h3>设置 → 软件更新</h3>
+          <ul>
+            <li>显示当前版本，可一键检查更新、查看当前版本与历史更新日志、显示下载进度与速度。</li>
+            <li>下载完成后先校验 SHA-256 与包内版本号，随后退出当前进程，由随包附带的独立更新助手等待进程结束、解压并替换程序文件（排除 data 与 .data），最后启动新版本。</li>
+            <li>更新不会删除登录态、设置、观看历史、收藏缓存和 <code>data/update.log</code>；替换失败时会记录日志并重启旧版本。</li>
+            <li>更新源可留空使用内置服务器，也可填写自己的 HTTPS 更新清单地址；清单包含版本、安装包地址、大小、SHA-256、更新时间、更新日志与历史版本。</li>
+          </ul>
+          <h3>独立更新中心 v2.0.2</h3>
+          <ul>
+            <li>选择 BiliPortable 客户端目录后，可检查当前版本、可用补丁与大版本更新；同时存在时优先提示大版本，并在下方保留补丁提示。</li>
+            <li>支持版本校验：如果安装了不适配当前版本的补丁，或客户端文件被修改 / 缺少 DLL，更新中心会明确提示并尝试一键诊断修复。</li>
+            <li>提供历史版本下载与一键修复，适合在老版本上打补丁或恢复无法正常启动的安装。</li>
+          </ul>
+          <div class="doc-callout blue"><strong>完整性基线：</strong>当前版本对应用目录内 19 个关键文件做 SHA-256 校验，并检查包内版本、完整性清单版本与更新清单版本一致；任何不一致都会在启动或诊断时暴露。</div>
+        </section>
+
+        <section class="doc-card glass-card" id="notes">
+          <h2><span class="ico-box"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-shield"></use></svg></span>注意事项</h2>
+          <ul>
+            <li>BiliPortable 是第三方轻量桌面客户端项目，与哔哩哔哩官方无关联；Bilibili 名称与相关商标归其权利人所有。</li>
+            <li>程序不绕过付费、DRM、会员或登录权限；播放地址使用当前账号可访问的公开接口，部分高清或版权内容可能受账号权限、地区或版权限制。</li>
+            <li>弹幕、评论、私信等接口依赖 B 站公开网页接口，若官方调整风控或字段，可能需要等待后续版本更新。</li>
+            <li>建议只从本页或更新中心提供的地址下载完整包，并在更新前确认文件大小与 SHA-256。</li>
+          </ul>
+          <p style="margin-top:12px">需要直接下载？<a href="https://aka.doubaocdn.com/s/hUZv6HMHM1" download style="color:var(--pink-deep);font-weight:700">下载 BiliPortable v1.2.27 完整便携包</a>，或前往 <a href="changelog.html" style="color:var(--pink-deep);font-weight:700">更新日志</a> 查看每个版本的变化。</p>
+        </section>
+
+        <p class="docs-foot">文档随版本更新。如有遗漏，以客户端内「使用说明」与更新中心诊断结果为准。</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-glass glass-panel">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img src="assets/logo.svg" alt="" width="38" height="38">
+            <span class="brand-text"><span class="brand-name">BiliPortable</span><span class="brand-sub">Liquid Glass Desktop</span></span>
+          </a>
+          <p>轻量、便携、可自更新的第三方 B 站桌面客户端。把高清播放、原生弹幕、私信互动与全局液态玻璃界面装进一个文件夹。</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>产品</h4>
+            <a href="index.html#glass">液态玻璃</a>
+            <a href="index.html#features">功能特性</a>
+            <a href="index.html#updates">更新中心</a>
+            <a href="index.html#download">下载</a>
+          </div>
+          <div class="footer-col">
+            <h4>资源</h4>
+            <a href="changelog.html">更新日志</a>
+            <a href="docs.html">使用文档</a>
+            <a href="index.html#faq">常见问题</a>
+            <a href="https://aka.doubaocdn.com/s/o8SoC5zWHY" download>更新中心 v2.0.2</a>
+          </div>
+          <div class="footer-col">
+            <h4>当前版本</h4>
+            <a href="https://aka.doubaocdn.com/s/hUZv6HMHM1" download>v1.2.27 完整便携包</a>
+            <a href="changelog.html">2026-12-27 发布</a>
+            <a href="docs.html#update">完整性校验说明</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 BiliPortable. 第三方非官方项目，与哔哩哔哩官方无关联。</span>
+        <span>Static site · 为 Cloudflare Pages 部署准备</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

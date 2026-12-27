@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>更新日志 — BiliPortable</title>
+  <meta name="description" content="BiliPortable 更新日志：v1.2.16 至 v1.2.27 的版本说明、液态玻璃界面更新与完整历史记录。">
+  <meta name="theme-color" content="#f2f6fd">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="ambient" aria-hidden="true">
+    <span class="blob blob-a"></span><span class="blob blob-b"></span><span class="blob blob-c"></span><span class="blob blob-d"></span>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell glass-pill">
+      <a class="brand" href="index.html" aria-label="BiliPortable 首页">
+        <img src="assets/logo.svg" alt="" width="38" height="38">
+        <span class="brand-text"><span class="brand-name">BiliPortable</span><span class="brand-sub">Liquid Glass Desktop</span></span>
+      </a>
+      <span class="ver-badge">v1.2.27</span>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="index.html#glass">液态玻璃</a>
+        <a href="index.html#features">功能</a>
+        <a href="changelog.html" class="active" aria-current="page">更新日志</a>
+        <a href="docs.html">使用文档</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换到深色主题" title="切换到深色主题">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="assets/icons.svg#i-sun"></use></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="assets/icons.svg#i-moon"></use></svg>
+        </button>
+        <a class="btn btn-primary btn-sm nav-download" href="https://aka.doubaocdn.com/s/hUZv6HMHM1" download>
+          <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-download"></use></svg>下载
+        </a>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开导航菜单" aria-controls="mobileNav" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav glass-panel" id="mobileNav" aria-label="移动端导航">
+      <a href="index.html">首页 <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow"></use></svg></a>
+      <a href="index.html#glass">液态玻璃 <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow"></use></svg></a>
+      <a href="index.html#features">功能 <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow"></use></svg></a>
+      <a href="changelog.html" class="active">更新日志 <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow"></use></svg></a>
+      <a href="docs.html">使用文档 <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow"></use></svg></a>
+      <a class="btn btn-primary" href="https://aka.doubaocdn.com/s/hUZv6HMHM1" download>下载 Windows 便携版</a>
+    </nav>
+  </header>
+
+  <main class="site-main narrow" id="main">
+    <div class="page-header">
+      <span class="kicker"><span class="kicker-dot"></span>RELEASE NOTES</span>
+      <h1>更新日志</h1>
+      <p>从 1.2.16 到 1.2.27，每个版本的变化都记录在这里。客户端内「设置 → 软件更新」也会同步显示对应版本的更新说明。</p>
+      <div class="page-actions">
+        <a class="btn btn-primary" href="https://aka.doubaocdn.com/s/hUZv6HMHM1" download>
+          <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-download"></use></svg>下载最新 v1.2.27
+        </a>
+        <a class="btn btn-glass" href="index.html">返回首页</a>
+      </div>
+    </div>
+
+    <div class="changelog-toolbar glass-panel">
+      <label class="search-wrap" for="releaseSearch">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-search"></use></svg>
+        <input id="releaseSearch" type="search" placeholder="搜索版本号或更新内容，例如：液态玻璃、私信、隐私模式" autocomplete="off">
+      </label>
+      <span class="result-count" id="resultCount">共 12 个版本</span>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <article class="release-card glass-card latest" id="v1-2-27" data-version="1.2.27">
+        <div class="release-head">
+          <span class="release-version">v1.2.27</span>
+          <span class="release-tag">最新版本</span>
+          <span class="release-date">2026-12-27</span>
+        </div>
+        <ul class="release-notes">
+          <li>全新液态玻璃 UI：顶栏、侧边栏、首页、播放页、设置、搜索、收藏、动态、直播、Toy、私信、个人主页、登录与初始向导全部统一为液态玻璃材质</li>
+          <li>全局面板由一张 WebGL 画布实时渲染圆角边缘折射与轻微中心放大，不再逐面板挂 SVG 滤镜或 backdrop-filter；滚动时按视图裁剪，指针悬停不重建场景</li>
+          <li>设置新增「外观与材质」：浅色/深色分段切换、玻璃柔化程度（0–6px）、整块面板液态折射开关（关闭为磨砂玻璃）、镜面高光与彩色光斑背景开关，设置单独保存在本机</li>
+          <li>播放页、视频简介、广告识别、评论区、UP 主卡片与后台播放悬浮球同步换装；卡片悬停改为内部封面轻移，滚动与悬停时宿主矩形保持稳定，降低重绘开销</li>
+          <li>WebGL 不可用时自动回退到静态玻璃样式；保留 1.2.26 的全部功能、完整性与更新校验机制</li>
+          <li>更新中心版本号记为 1.2.27：兼容 1.2.26 与独立更新中心的版本识别规则，实际界面内容与 1.2.26beta1 相同</li>
+        </ul>
+      </article>
+      <article class="release-card glass-card" id="v1-2-26" data-version="1.2.26">
+        <div class="release-head">
+          <span class="release-version">v1.2.26</span>
+          
+          <span class="release-date">2026-12-27</span>
+        </div>
+        <ul class="release-notes">
+          <li>离开播放页或最小化主窗口后视频继续在后台播放：应用内和桌面右下角会显示悬浮球，点开为矩形控制窗，显示当前视频名称、UP 主与播放状态</li>
+          <li>悬浮窗支持暂停/继续、收起回悬浮球和回到播放页；点击“关闭”或关闭弹窗会强制暂停并关闭视频</li>
+          <li>首页推荐改为网页式下滑自动加载更多，每次追加 30 条并自动去重，保留「换一换」清空刷新</li>
+          <li>隐私模式下的游客推荐同样支持下滑加载更多；设置页新增后台播放与悬浮球说明</li>
+          <li>全系 1.2.16–1.2.26 重建包内置启动完整性校验 integrity.json：只有官方基线或正确的版本校验补丁才能启动，文件被改动或误装其他版本补丁会弹窗提醒并提示使用 BiliPortable 更新中心修复</li>
+          <li>重建包内嵌更新中心 v2.0.2：新增 DLL/Electron 运行时文件完整性检查，缺少或损坏 DLL、.pak、.dat、.bin、locales 等会明确报告异常，并可通过一键诊断修复自动恢复</li>
+          <li>内嵌更新器升级为 BiliPortable 更新中心 v2.0.2：新增 DLL/Electron 运行时文件缺失与损坏检查（缺少 DLL 会明确报错并可通过一键修复恢复），并保留大版本与当前版本版本校验补丁、诊断修复、软件下载和历史版本下载</li>
+        </ul>
+      </article>
+      <article class="release-card glass-card" id="v1-2-25" data-version="1.2.25">
+        <div class="release-head">
+          <span class="release-version">v1.2.25</span>
+          
+          <span class="release-date">2026-12-27</span>
+        </div>
+        <ul class="release-notes">
+          <li>设置页新增「隐私模式」：首页推荐、直播推荐、Toy 推荐改用独立游客会话请求，不读取账号喜好、本地兴趣与观看历史</li>
+          <li>为 v1.2.25 增加启动完整性校验：新增版本专属 integrity.json，并升级主进程加入启动校验逻辑</li>
+          <li>启动时核对官方基线文件哈希：官方基线或正确的版本专属补丁可正常启动；文件被修改或误装其他版本补丁时会弹窗提醒并退出</li>
+          <li>不修改渲染器、界面、弹幕和用户数据；安装后可由 BiliPortable 更新中心继续诊断或一键修复</li>
+          <li>重建包内嵌更新中心 v2.0.2：新增 DLL/Electron 运行时文件完整性检查，缺少或损坏 DLL、.pak、.dat、.bin、locales 等会明确报告异常，并可通过一键诊断修复自动恢复</li>
+        </ul>
+      </article>
+      <article class="release-card glass-card" id="v1-2-24" data-version="1.2.24">
+        <div class="release-head">
+          <span class="release-version">v1.2.24</span>
+          
+          <span class="release-date">2026-12-27</span>
+        </div>
+        <ul class="release-notes">
+          <li>重写内置自更新流程：改用随程序附带的独立更新助手完成退出等待、解压校验、文件替换和自动重启</li>
+          <li>为 v1.2.24 增加启动完整性校验：新增版本专属 integrity.json，并升级主进程加入启动校验逻辑</li>
+          <li>启动时核对官方基线文件哈希：官方基线或正确的版本专属补丁可正常启动；文件被修改或误装其他版本补丁时会弹窗提醒并退出</li>
+          <li>不修改渲染器、界面、弹幕和用户数据；安装后可由 BiliPortable 更新中心继续诊断或一键修复</li>
+          <li>重建包内嵌更新中心 v2.0.2：新增 DLL/Electron 运行时文件完整性检查，缺少或损坏 DLL、.pak、.dat、.bin、locales 等会明确报告异常，并可通过一键诊断修复自动恢复</li>
+        </ul>
+      </article>
+      <article class="release-card glass-card" id="v1-2-23" data-version="1.2.23">
+        <div class="release-head">
+          <span class="release-version">v1.2.23</span>
+          
+          <span class="release-date">2026-12-26</span>
+        </div>
+        <ul class="release-notes">
+          <li>修复发送弹幕后提示成功但画面看不到自己弹幕的问题：发送成功立即显示自己的弹幕，暂停状态下也可见</li>
+          <li>为 v1.2.23 增加启动完整性校验：新增版本专属 integrity.json，并升级主进程加入启动校验逻辑</li>
+          <li>启动时核对官方基线文件哈希：官方基线或正确的版本专属补丁可正常启动；文件被修改或误装其他版本补丁时会弹窗提醒并退出</li>
+          <li>不修改渲染器、界面、弹幕和用户数据；安装后可由 BiliPortable 更新中心继续诊断或一键修复</li>
+          <li>重建包内嵌更新中心 v2.0.2：新增 DLL/Electron 运行时文件完整性检查，缺少或损坏 DLL、.pak、.dat、.bin、locales 等会明确报告异常，并可通过一键诊断修复自动恢复</li>
+        </ul>
+      </article>
+      <article class="release-card glass-card" id="v1-2-22" data-version="1.2.22">
+        <div class="release-head">
+          <span class="release-version">v1.2.22</span>
+          
+          <span class="release-date">2026-12-26</span>
+        </div>
+        <ul class="release-notes">
+          <li>设置页新增「软件更新」：显示当前版本，可一键检查更新并查看完整更新日志</li>
+          <li>为 v1.2.22 增加启动完整性校验：新增版本专属 integrity.json，并升级主进程加入启动校验逻辑</li>
+          <li>启动时核对官方基线文件哈希：官方基线或正确的版本专属补丁可正常启动；文件被修改或误装其他版本补丁时会弹窗提醒并退出</li>
+          <li>不修改渲染器、界面、弹幕和用户数据；安装后可由 BiliPortable 更新中心继续诊断或一键修复</li>
+          <li>重建包内嵌更新中心 v2.0.2：新增 DLL/Electron 运行时文件完整性检查，缺少或损坏 DLL、.pak、.dat、.bin、locales 等会明确报告异常，并可通过一键诊断修复自动恢复</li>
+        </ul>
+      </article>
+      <article class="release-card glass-card" id="v1-2-21" data-version="1.2.21">
+        <div class="release-head">
+          <span class="release-version">v1.2.21</span>
+          
+          <span class="release-date">2026-12-26</span>
+        </div>
+        <ul class="release-notes">
+          <li>评论和弹幕输入框内直接渲染 B 站表情，支持图文混排，发送时自动还原为表情代码</li>
+          <li>为 v1.2.21 增加启动完整性校验：新增版本专属 integrity.json，并升级主进程加入启动校验逻辑</li>
+          <li>启动时核对官方基线文件哈希：官方基线或正确的版本专属补丁可正常启动；文件被修改或误装其他版本补丁时会弹窗提醒并退出</li>
+          <li>不修改渲染器、界面、弹幕和用户数据；安装后可由 BiliPortable 更新中心继续诊断或一键修复</li>
+          <li>重建包内嵌更新中心 v2.0.2：新增 DLL/Electron 运行时文件完整性检查，缺少或损坏 DLL、.pak、.dat、.bin、locales 等会明确报告异常，并可通过一键诊断修复自动恢复</li>
+        </ul>
+      </article>
+      <article class="release-card glass-card" id="v1-2-20" data-version="1.2.20">
+        <div class="release-head">
+          <span class="release-version">v1.2.20</span>
+          
+          <span class="release-date">2026-12-26</span>
+        </div>
+        <ul class="release-notes">
+          <li>界面与排版全面改为类 B 站官方风格，支持浅色与深色主题</li>
+          <li>为 v1.2.20 增加启动完整性校验：新增版本专属 integrity.json，并升级主进程加入启动校验逻辑</li>
+          <li>启动时核对官方基线文件哈希：官方基线或正确的版本专属补丁可正常启动；文件被修改或误装其他版本补丁时会弹窗提醒并退出</li>
+          <li>不修改渲染器、界面、弹幕和用户数据；安装后可由 BiliPortable 更新中心继续诊断或一键修复</li>
+          <li>重建包内嵌更新中心 v2.0.2：新增 DLL/Electron 运行时文件完整性检查，缺少或损坏 DLL、.pak、.dat、.bin、locales 等会明确报告异常，并可通过一键诊断修复自动恢复</li>
+        </ul>
+      </article>
+      <article class="release-card glass-card" id="v1-2-19" data-version="1.2.19">
+        <div class="release-head">
+          <span class="release-version">v1.2.19</span>
+          
+          <span class="release-date">2026-12-26</span>
+        </div>
+        <ul class="release-notes">
+          <li>1.2.19 历史版本：新增弹幕点赞/复制/撤回、修复回复他人评论、我的主页查看自己发布的视频与数据</li>
+          <li>为 v1.2.19 增加启动完整性校验：新增版本专属 integrity.json，并升级主进程加入启动校验逻辑</li>
+          <li>启动时核对官方基线文件哈希：官方基线或正确的版本专属补丁可正常启动；文件被修改或误装其他版本补丁时会弹窗提醒并退出</li>
+          <li>不修改渲染器、界面、弹幕和用户数据；安装后可由 BiliPortable 更新中心继续诊断或一键修复</li>
+          <li>重建包内嵌更新中心 v2.0.2：新增 DLL/Electron 运行时文件完整性检查，缺少或损坏 DLL、.pak、.dat、.bin、locales 等会明确报告异常，并可通过一键诊断修复自动恢复</li>
+        </ul>
+      </article>
+      <article class="release-card glass-card" id="v1-2-18" data-version="1.2.18">
+        <div class="release-head">
+          <span class="release-version">v1.2.18</span>
+          
+          <span class="release-date">2026-12-26</span>
+        </div>
+        <ul class="release-notes">
+          <li>1.2.18 历史版本：稳定的综合版本，支持密码/短信验证码登录、私信、个人主页、老版本缓存导入、表情渲染与输入、广告识别跳过</li>
+          <li>为 v1.2.18 增加启动完整性校验：新增版本专属 integrity.json，并升级主进程加入启动校验逻辑</li>
+          <li>启动时核对官方基线文件哈希：官方基线或正确的版本专属补丁可正常启动；文件被修改或误装其他版本补丁时会弹窗提醒并退出</li>
+          <li>不修改渲染器、界面、弹幕和用户数据；安装后可由 BiliPortable 更新中心继续诊断或一键修复</li>
+          <li>重建包内嵌更新中心 v2.0.2：新增 DLL/Electron 运行时文件完整性检查，缺少或损坏 DLL、.pak、.dat、.bin、locales 等会明确报告异常，并可通过一键诊断修复自动恢复</li>
+        </ul>
+      </article>
+      <article class="release-card glass-card" id="v1-2-17" data-version="1.2.17">
+        <div class="release-head">
+          <span class="release-version">v1.2.17</span>
+          
+          <span class="release-date">2026-12-26</span>
+        </div>
+        <ul class="release-notes">
+          <li>1.2.17 历史版本：完善私信、个人主页信息、导入其他老版本缓存、表情渲染与广告拦截、发视频与评论修复等</li>
+          <li>为 v1.2.17 增加启动完整性校验：新增版本专属 integrity.json，并升级主进程加入启动校验逻辑</li>
+          <li>启动时核对官方基线文件哈希：官方基线或正确的版本专属补丁可正常启动；文件被修改或误装其他版本补丁时会弹窗提醒并退出</li>
+          <li>不修改渲染器、界面、弹幕和用户数据；安装后可由 BiliPortable 更新中心继续诊断或一键修复</li>
+          <li>重建包内嵌更新中心 v2.0.2：新增 DLL/Electron 运行时文件完整性检查，缺少或损坏 DLL、.pak、.dat、.bin、locales 等会明确报告异常，并可通过一键诊断修复自动恢复</li>
+        </ul>
+      </article>
+      <article class="release-card glass-card" id="v1-2-16" data-version="1.2.16">
+        <div class="release-head">
+          <span class="release-version">v1.2.16</span>
+          
+          <span class="release-date">2026-12-26</span>
+        </div>
+        <ul class="release-notes">
+          <li>1.2.16 历史版本：支持扫码/密码/短信登录、DASH/MSE 高清播放、弹幕、UP 主信息、收藏夹内播放、浏览器缓存登录与广告时段识别</li>
+          <li>为 v1.2.16 增加启动完整性校验：新增版本专属 integrity.json，并升级主进程加入启动校验逻辑</li>
+          <li>启动时核对官方基线文件哈希：官方基线或正确的版本专属补丁可正常启动；文件被修改或误装其他版本补丁时会弹窗提醒并退出</li>
+          <li>不修改渲染器、界面、弹幕和用户数据；安装后可由 BiliPortable 更新中心继续诊断或一键修复</li>
+          <li>重建包内嵌更新中心 v2.0.2：新增 DLL/Electron 运行时文件完整性检查，缺少或损坏 DLL、.pak、.dat、.bin、locales 等会明确报告异常，并可通过一键诊断修复自动恢复</li>
+        </ul>
+      </article>
+    </div>
+    <div class="empty-state glass-card" id="emptyState">没有找到匹配的版本，换一个关键词试试。</div>
+    <p class="changelog-foot">历史版本完整包与对应校验信息保存在更新中心清单中。旧版本可能包含已知问题，建议始终使用最新版本。</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-glass glass-panel">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img src="assets/logo.svg" alt="" width="38" height="38">
+            <span class="brand-text"><span class="brand-name">BiliPortable</span><span class="brand-sub">Liquid Glass Desktop</span></span>
+          </a>
+          <p>轻量、便携、可自更新的第三方 B 站桌面客户端。把高清播放、原生弹幕、私信互动与全局液态玻璃界面装进一个文件夹。</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>产品</h4>
+            <a href="index.html#glass">液态玻璃</a>
+            <a href="index.html#features">功能特性</a>
+            <a href="index.html#updates">更新中心</a>
+            <a href="index.html#download">下载</a>
+          </div>
+          <div class="footer-col">
+            <h4>资源</h4>
+            <a href="changelog.html">更新日志</a>
+            <a href="docs.html">使用文档</a>
+            <a href="index.html#faq">常见问题</a>
+            <a href="https://aka.doubaocdn.com/s/o8SoC5zWHY" download>更新中心 v2.0.2</a>
+          </div>
+          <div class="footer-col">
+            <h4>当前版本</h4>
+            <a href="https://aka.doubaocdn.com/s/hUZv6HMHM1" download>v1.2.27 完整便携包</a>
+            <a href="changelog.html">2026-12-27 发布</a>
+            <a href="docs.html#update">完整性校验说明</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 BiliPortable. 第三方非官方项目，与哔哩哔哩官方无关联。</span>
+        <span>Static site · 为 Cloudflare Pages 部署准备</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
