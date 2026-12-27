@@ -6,11 +6,23 @@
   <title>BiliPortable — 液态玻璃 B 站桌面客户端</title>
   <meta name="description" content="BiliPortable 是一款轻量、便携、可自更新的第三方 B 站 Windows 桌面客户端。v1.2.27 搭载全局 WebGL 液态玻璃界面，支持离线缓存、原生弹幕、私信、隐私模式与完整性校验。">
   <meta name="theme-color" content="#f2f6fd">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://3862242786-sudo.github.io/bili-portable-site/">
+  <meta property="og:site_name" content="BiliPortable">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="BiliPortable — 液态玻璃 B 站桌面客户端">
   <meta property="og:description" content="把 B 站装进一块液态玻璃。Windows 便携版 v1.2.27 现已发布。">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/og-cover.jpg">
+  <meta property="og:url" content="https://3862242786-sudo.github.io/bili-portable-site/">
+  <meta property="og:image" content="https://3862242786-sudo.github.io/bili-portable-site/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BiliPortable — 液态玻璃 B 站桌面客户端">
+  <meta name="twitter:description" content="把 B 站装进一块液态玻璃。Windows 便携版 v1.2.27 现已发布。">
+  <meta name="twitter:image" content="https://3862242786-sudo.github.io/bili-portable-site/assets/og-cover.jpg">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <script src="assets/theme-init.js"></script>
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
 </head>
@@ -101,7 +113,7 @@
             <span class="window-title">BiliPortable — 液态玻璃界面预览</span>
             <span class="ver-badge">v1.2.27</span>
           </div>
-          <img src="assets/app-light.webp" data-shot data-light="assets/app-light.webp" data-dark="assets/app-dark.webp" alt="BiliPortable 首页液态玻璃界面截图" width="1440" height="900">
+          <img src="assets/app-light.webp" data-shot data-light="assets/app-light.webp" data-dark="assets/app-dark.webp" alt="BiliPortable 首页液态玻璃界面截图" width="1440" height="900" decoding="async" fetchpriority="high">
         </div>
         <span class="float-badge fb-1"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-glass"></use></svg>WebGL 实时折射</span>
         <span class="float-badge fb-2"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-play"></use></svg>后台播放悬浮球</span>
@@ -138,7 +150,7 @@
       </div>
       <div class="showcase">
         <div class="showcase-frame glass-panel">
-          <img class="showcase-shot" src="assets/app-light.webp" data-shot data-light="assets/app-light.webp" data-dark="assets/app-dark.webp" alt="BiliPortable 液态玻璃界面浅色与深色预览" width="1440" height="900">
+          <img class="showcase-shot" src="assets/app-light.webp" data-shot data-light="assets/app-light.webp" data-dark="assets/app-dark.webp" alt="BiliPortable 液态玻璃界面浅色与深色预览" width="1440" height="900" loading="lazy" decoding="async">
           <div class="showcase-caption">
             <span>首页推荐 · 液态玻璃界面预览</span>
             <span>点击右侧切换浅色 / 深色</span>
@@ -388,6 +400,7 @@
             <a href="changelog.html">更新日志</a>
             <a href="docs.html">使用文档</a>
             <a href="index.html#faq">常见问题</a>
+            <a href="https://github.com/3862242786-sudo/bili-portable-site" rel="noopener">GitHub 仓库</a>
             <a href="https://aka.doubaocdn.com/s/o8SoC5zWHY" download>更新中心 v2.0.2</a>
           </div>
           <div class="footer-col">
@@ -400,7 +413,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 BiliPortable. 第三方非官方项目，与哔哩哔哩官方无关联。</span>
-        <span>Static site · 为 Cloudflare Pages 部署准备</span>
+        <span>Static site · GitHub Pages · 无追踪</span>
       </div>
     </div>
   </footer>
