@@ -4,7 +4,7 @@
 
   var ENDPOINT = 'https://bili-portable-faq.netlify.app/api/ask';
   var STORAGE_KEY = 'biliPortableAiChatV1';
-  var WELCOME = '你好，我是 BiliPortable 官网答疑助手。可以问我版本更新、下载链接、安装、登录、弹幕、隐私模式或液态玻璃设置；需要时我会联网查询。';
+  var WELCOME = '你好，我是 BiliPortable 官网答疑助手。主要回答版本更新、下载链接、安装、登录、弹幕、隐私模式或液态玻璃设置；也可以问天气、时间、网页内容或常见电脑问题，需要时我会联网查询。';
   var SUGGESTIONS = [
     '最新版是多少？',
     '给我下载链接',
