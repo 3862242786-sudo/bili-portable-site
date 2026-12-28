@@ -4,7 +4,7 @@
 
   var ENDPOINT = 'https://bili-portable-faq.netlify.app/api/ask';
   var STORAGE_KEY = 'biliPortableAiChatV1';
-  var WELCOME = '你好，我是 BiliPortable 官网答疑助手。主要回答版本更新、下载链接、安装、登录、弹幕、隐私模式或液态玻璃设置；也可以问天气、时间、网页内容或常见电脑问题。常见问题可直接点下面的固定回答。';
+  var WELCOME = '你好，我是 BiliPortable 官网答疑助手。主要回答版本更新、下载链接、安装、登录、弹幕、隐私模式或液态玻璃设置；也可以问天气、时间、网页内容或常见电脑问题，需要时我会联网查询。';
   var SUGGESTIONS = [
     '最新版是多少？',
     '给我下载链接',
@@ -42,6 +42,7 @@
   var MAX_REQUEST_HISTORY = 6;
   var messages = [];
   var busy = false;
+  var aiUnavailable = false;
   var root = null;
   var panel = null;
   var fab = null;
@@ -213,7 +214,7 @@
 
   function updateSuggestions() {
     if (!suggestionsEl) return;
-    suggestionsEl.hidden = busy;
+    suggestionsEl.hidden = !aiUnavailable || busy;
   }
 
   function setBusy(nextBusy) {
@@ -317,13 +318,15 @@
         typing.remove();
         var clean = String(result.answer).trim();
         var sources = result.sources;
+        aiUnavailable = false;
         messages.push({ role: 'assistant', content: clean, sources: sources });
         saveMessages();
         appendMessage('assistant', clean, '', sources);
       })
       .catch(function () {
         typing.remove();
-        appendMessage('assistant', '这次没连上 AI 服务，可能是网络波动或免费额度暂时用完了。请稍后再试，或先查看使用文档与常见问题。', 'is-error');
+        aiUnavailable = true;
+        appendMessage('assistant', '这次没连上 AI 服务，可能是网络波动或免费额度暂时用完了。已切换为固定回答，可以先点下面的问题；也可以稍后再试。', 'is-error');
       })
       .finally(function () {
         clearTimeout(timeout);
@@ -356,7 +359,7 @@
       '    <textarea class="ai-chat-input" rows="1" maxlength="400" placeholder="问一个关于 BiliPortable 的问题…" aria-label="输入问题"></textarea>',
       '    <button class="ai-chat-send" type="submit" aria-label="发送问题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5L21 3Z"/></svg></button>',
       '  </form>',
-      '  <p class="ai-chat-note">常见问题点「固定回答」直接查看；其余回答由 AI 结合官网文档和联网资料生成，仅供快速排查。</p>',
+      '  <p class="ai-chat-note">回答由 AI 结合官网文档和联网资料生成，仅供快速排查；AI 不可用时会显示固定回答。</p>',
       '</section>'
     ].join('');
     document.body.appendChild(root);
