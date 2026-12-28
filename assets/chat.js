@@ -39,6 +39,12 @@
       a: 'Chrome / Edge 127 及以上版本启用 v20 应用绑定加密，第三方进程无法直接解密 Cookie。改用扫码、密码、短信或官方网页登录；Firefox 使用独立数据库，可以正常扫描缓存。'
     }
   ];
+  var QQ_GROUP = {
+    name: 'BiliPortable 用户交流群',
+    number: '1135584108',
+    link: 'https://qm.qq.com/q/CdNJPxX9iE',
+    qr: 'assets/qq-group.jpg?v=20261228e'
+  };
   var MAX_REQUEST_HISTORY = 6;
   var messages = [];
   var busy = false;
@@ -198,6 +204,107 @@
     return div;
   }
 
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(area);
+  }
+
+  function appendQqFallback() {
+    if (!listEl) return;
+    var oldCards = listEl.querySelectorAll('.ai-chat-qq-msg');
+    for (var i = 0; i < oldCards.length; i++) oldCards[i].remove();
+
+    var msg = document.createElement('div');
+    msg.className = 'ai-chat-msg is-assistant is-error ai-chat-qq-msg';
+
+    var card = document.createElement('div');
+    card.className = 'ai-chat-qq-card';
+
+    var title = document.createElement('div');
+    title.className = 'ai-chat-qq-title';
+    title.textContent = 'AI 线路暂时都不可用了';
+
+    var desc = document.createElement('p');
+    desc.className = 'ai-chat-qq-desc';
+    desc.textContent = '已切换为人工解答，请加群或先看固定回答。';
+
+    var group = document.createElement('div');
+    group.className = 'ai-chat-qq-group';
+    group.textContent = QQ_GROUP.name;
+
+    var row = document.createElement('div');
+    row.className = 'ai-chat-qq-row';
+    var numberLabel = document.createElement('span');
+    numberLabel.appendChild(document.createTextNode('群号 '));
+    var strong = document.createElement('strong');
+    strong.textContent = QQ_GROUP.number;
+    numberLabel.appendChild(strong);
+    var copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'ai-chat-qq-copy';
+    copyBtn.textContent = '复制群号';
+    copyBtn.addEventListener('click', function () {
+      copyText(QQ_GROUP.number).then(function () {
+        copyBtn.textContent = '已复制';
+        setTimeout(function () { copyBtn.textContent = '复制群号'; }, 1800);
+      });
+    });
+    row.appendChild(numberLabel);
+    row.appendChild(copyBtn);
+
+    var link = document.createElement('a');
+    link.className = 'ai-chat-qq-link';
+    link.href = QQ_GROUP.link;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = '点击一键加群';
+
+    var qrWrap = document.createElement('div');
+    qrWrap.className = 'ai-chat-qq-qr-wrap';
+    var qr = document.createElement('img');
+    qr.className = 'ai-chat-qq-qr';
+    qr.src = QQ_GROUP.qr;
+    qr.alt = QQ_GROUP.name + '二维码';
+    qr.width = 118;
+    qr.height = 118;
+    var qrHint = document.createElement('span');
+    qrHint.textContent = '手机 QQ 扫码加群';
+    qrWrap.appendChild(qr);
+    qrWrap.appendChild(qrHint);
+
+    var body = document.createElement('div');
+    body.className = 'ai-chat-qq-body';
+    var info = document.createElement('div');
+    info.className = 'ai-chat-qq-info';
+    info.appendChild(group);
+    info.appendChild(row);
+    info.appendChild(link);
+    body.appendChild(info);
+    body.appendChild(qrWrap);
+
+    card.appendChild(title);
+    card.appendChild(desc);
+    card.appendChild(body);
+    msg.appendChild(card);
+    listEl.appendChild(msg);
+    scrollToBottom();
+    return msg;
+  }
+
   function renderMessages() {
     if (!listEl) return;
     listEl.innerHTML = '';
@@ -326,7 +433,7 @@
       .catch(function () {
         typing.remove();
         aiUnavailable = true;
-        appendMessage('assistant', '这次没连上 AI 服务，可能是网络波动或免费额度暂时用完了。已切换为固定回答，可以先点下面的问题；也可以稍后再试。', 'is-error');
+        appendQqFallback();
       })
       .finally(function () {
         clearTimeout(timeout);
@@ -359,7 +466,7 @@
       '    <textarea class="ai-chat-input" rows="1" maxlength="400" placeholder="问一个关于 BiliPortable 的问题…" aria-label="输入问题"></textarea>',
       '    <button class="ai-chat-send" type="submit" aria-label="发送问题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5L21 3Z"/></svg></button>',
       '  </form>',
-      '  <p class="ai-chat-note">回答由 AI 结合官网文档和联网资料生成，仅供快速排查；AI 不可用时会显示固定回答。</p>',
+      '  <p class="ai-chat-note">回答由 AI 结合官网文档和联网资料生成，仅供快速排查；所有 AI 线路不可用时会显示固定回答与 QQ 人工解答群。</p>',
       '</section>'
     ].join('');
     document.body.appendChild(root);
