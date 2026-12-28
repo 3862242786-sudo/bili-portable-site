@@ -4,12 +4,12 @@
 
   var ENDPOINT = 'https://bili-portable-faq.netlify.app/api/ask';
   var STORAGE_KEY = 'biliPortableAiChatV1';
-  var WELCOME = '你好，我是 BiliPortable 官网答疑助手。可以问我版本更新、安装、登录、弹幕、隐私模式或液态玻璃设置。';
+  var WELCOME = '你好，我是 BiliPortable 官网答疑助手。可以问我版本更新、下载链接、安装、登录、弹幕、隐私模式或液态玻璃设置；需要时我会联网查询。';
   var SUGGESTIONS = [
     '最新版是多少？',
-    '更新会删掉登录状态吗？',
+    '给我下载链接',
     '液态玻璃卡顿怎么办？',
-    '为什么 Edge 缓存登录不了？'
+    '更新会删掉登录状态吗？'
   ];
   var MAX_REQUEST_HISTORY = 6;
   var messages = [];
@@ -32,11 +32,54 @@
       .replace(/'/g, '&#39;');
   }
 
+  function safeUrl(url) {
+    try {
+      var parsed = new URL(String(url || '').trim(), window.location.href);
+      return (parsed.protocol === 'http:' || parsed.protocol === 'https:') ? parsed.href : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function normalizeSources(sources) {
+    if (!Array.isArray(sources)) return [];
+    var out = [];
+    var seen = {};
+    sources.forEach(function (src) {
+      if (!src || typeof src.url !== 'string') return;
+      var href = safeUrl(src.url);
+      if (!href || seen[href]) return;
+      seen[href] = true;
+      out.push({ title: String(src.title || src.url).slice(0, 80), url: href });
+    });
+    return out.slice(0, 4);
+  }
+
   function formatAnswer(text) {
-    var safe = escapeHtml(text || '');
+    var source = String(text || '');
+    var tokens = [];
+    source = source.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, function (_, label, url) {
+      var href = safeUrl(url);
+      if (!href) return label;
+      var idx = tokens.length;
+      tokens.push('<a class="ai-chat-link" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(label) + '</a>');
+      return '\u0000' + idx + '\u0000';
+    });
+    source = source.replace(/https?:\/\/[^\s<>"'）】)\]]+/g, function (url) {
+      var cleaned = url.replace(/[.,;!?]+$/, '');
+      var href = safeUrl(cleaned);
+      if (!href) return url;
+      var idx = tokens.length;
+      tokens.push('<a class="ai-chat-link" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(cleaned) + '</a>');
+      return '\u0000' + idx + '\u0000';
+    });
+    var safe = escapeHtml(source);
     safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     safe = safe.replace(/`([^`]+)`/g, '<code>$1</code>');
-    return safe.replace(/\r?\n/g, '<br>');
+    safe = safe.replace(/\r?\n/g, '<br>');
+    return safe.replace(/\u0000(\d+)\u0000/g, function (_, i) {
+      return tokens[Number(i)] || '';
+    });
   }
 
   function loadMessages() {
@@ -47,6 +90,12 @@
       if (!Array.isArray(parsed)) return [];
       return parsed.filter(function (item) {
         return item && (item.role === 'user' || item.role === 'assistant') && typeof item.content === 'string';
+      }).map(function (item) {
+        return {
+          role: item.role,
+          content: item.content,
+          sources: item.role === 'assistant' ? normalizeSources(item.sources) : undefined
+        };
       }).slice(-16);
     } catch (e) {
       return [];
@@ -64,11 +113,33 @@
     listEl.scrollTop = listEl.scrollHeight;
   }
 
-  function appendMessage(role, content, extraClass) {
+  function appendMessage(role, content, extraClass, sources) {
     var div = document.createElement('div');
     div.className = 'ai-chat-msg ' + (role === 'user' ? 'is-user' : 'is-assistant') + (extraClass ? ' ' + extraClass : '');
-    if (role === 'user') div.textContent = content;
-    else div.innerHTML = formatAnswer(content);
+    if (role === 'user') {
+      div.textContent = content;
+    } else {
+      div.innerHTML = formatAnswer(content);
+      var sourceList = normalizeSources(sources);
+      if (sourceList.length) {
+        var block = document.createElement('div');
+        block.className = 'ai-chat-sources';
+        var label = document.createElement('span');
+        label.className = 'ai-chat-sources-label';
+        label.textContent = '参考来源';
+        block.appendChild(label);
+        sourceList.forEach(function (src) {
+          var a = document.createElement('a');
+          a.className = 'ai-chat-source';
+          a.href = src.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = src.title || src.url;
+          block.appendChild(a);
+        });
+        div.appendChild(block);
+      }
+    }
     listEl.appendChild(div);
     scrollToBottom();
     return div;
@@ -82,7 +153,7 @@
       saveMessages();
     }
     messages.forEach(function (item) {
-      appendMessage(item.role, item.content);
+      appendMessage(item.role, item.content, '', item.sources);
     });
     updateSuggestions();
     scrollToBottom();
@@ -173,15 +244,16 @@
           if (!response.ok || !data.answer) {
             throw new Error(data.message || 'AI 暂时没有回答');
           }
-          return data.answer;
+          return { answer: data.answer, sources: normalizeSources(data.sources) };
         });
       })
-      .then(function (answer) {
+      .then(function (result) {
         typing.remove();
-        var clean = String(answer).trim();
-        messages.push({ role: 'assistant', content: clean });
+        var clean = String(result.answer).trim();
+        var sources = result.sources;
+        messages.push({ role: 'assistant', content: clean, sources: sources });
         saveMessages();
-        appendMessage('assistant', clean);
+        appendMessage('assistant', clean, '', sources);
       })
       .catch(function () {
         typing.remove();
@@ -208,7 +280,7 @@
       '  <header class="ai-chat-head">',
       '    <div class="ai-chat-head-main">',
       '      <span class="ai-chat-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 14.2 8.8 20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3Z"/></svg></span>',
-      '      <span class="ai-chat-title-wrap"><span class="ai-chat-title">官网答疑助手</span><span class="ai-chat-sub">基于官网文档 · Workers AI</span></span>',
+      '      <span class="ai-chat-title-wrap"><span class="ai-chat-title">官网答疑助手</span><span class="ai-chat-sub">官网知识 + 联网 · Workers AI</span></span>',
       '    </div>',
       '    <button class="ai-chat-close" type="button" aria-label="关闭 AI 答疑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>',
       '  </header>',
@@ -218,7 +290,7 @@
       '    <textarea class="ai-chat-input" rows="1" maxlength="400" placeholder="问一个关于 BiliPortable 的问题…" aria-label="输入问题"></textarea>',
       '    <button class="ai-chat-send" type="submit" aria-label="发送问题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5L21 3Z"/></svg></button>',
       '  </form>',
-      '  <p class="ai-chat-note">回答由 AI 基于官网文档生成，仅供快速排查；以客户端内说明为准。</p>',
+      '  <p class="ai-chat-note">回答由 AI 结合官网文档和联网资料生成，仅供快速排查；以客户端内说明为准。</p>',
       '</section>'
     ].join('');
     document.body.appendChild(root);
