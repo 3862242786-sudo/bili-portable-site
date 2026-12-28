@@ -147,6 +147,18 @@ html[data-theme="dark"] .ai-chat-msg.is-assistant { background: rgba(255, 255, 2
   font-family: var(--mono);
   font-size: .9em;
 }
+.ai-chat-fixed-tag {
+  display: block;
+  width: fit-content;
+  margin-bottom: 5px;
+  padding: 1px 7px;
+  border: 1px solid rgba(251, 114, 153, .22);
+  border-radius: 999px;
+  background: rgba(251, 114, 153, .10);
+  color: var(--pink);
+  font-size: 10px;
+  line-height: 1.5;
+}
 .ai-chat-msg a.ai-chat-link {
   color: var(--pink);
   text-decoration: underline;
@@ -216,6 +228,14 @@ html[data-theme="dark"] .ai-chat-typing { background: rgba(255, 255, 255, .075);
   padding: 0 14px 8px;
 }
 .ai-chat-suggestions[hidden] { display: none; }
+.ai-chat-suggestions-label {
+  flex: 0 0 auto;
+  align-self: center;
+  margin-right: 2px;
+  color: var(--faint);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
 .ai-chat-suggestion {
   padding: 5px 10px;
   border: 1px solid var(--line-soft);

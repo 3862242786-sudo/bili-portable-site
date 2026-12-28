@@ -4,12 +4,40 @@
 
   var ENDPOINT = 'https://bili-portable-faq.netlify.app/api/ask';
   var STORAGE_KEY = 'biliPortableAiChatV1';
-  var WELCOME = '你好，我是 BiliPortable 官网答疑助手。主要回答版本更新、下载链接、安装、登录、弹幕、隐私模式或液态玻璃设置；也可以问天气、时间、网页内容或常见电脑问题，需要时我会联网查询。';
+  var WELCOME = '你好，我是 BiliPortable 官网答疑助手。主要回答版本更新、下载链接、安装、登录、弹幕、隐私模式或液态玻璃设置；也可以问天气、时间、网页内容或常见电脑问题。常见问题可直接点下面的固定回答。';
   var SUGGESTIONS = [
     '最新版是多少？',
     '给我下载链接',
+    '更新会删掉登录状态吗？',
     '液态玻璃卡顿怎么办？',
-    '更新会删掉登录状态吗？'
+    '为什么 Edge 缓存登录不了？'
+  ];
+  var FIXED_ANSWERS = [
+    {
+      q: '最新版是多少？',
+      aliases: ['最新版是多少', '最新版', '当前版本', '版本号'],
+      a: '官网当前最新版是 **v1.2.27**（2026-12-27 发布，液态玻璃 Beta 1 推送版），完整包 108.36 MB，随包提供独立更新中心 v2.0.2。\n下载：[下载 BiliPortable v1.2.27](https://aka.doubaocdn.com/s/hUZv6HMHM1)'
+    },
+    {
+      q: '给我下载链接',
+      aliases: ['下载链接', '给我下载链接', '怎么下载', '下载地址'],
+      a: '完整包：[下载 BiliPortable v1.2.27](https://aka.doubaocdn.com/s/hUZv6HMHM1)\n更新中心：[下载更新中心 v2.0.2](https://aka.doubaocdn.com/s/o8SoC5zWHY)\n解压整个文件夹后运行 BiliPortable.exe，不要只复制 exe。'
+    },
+    {
+      q: '更新会删掉登录状态吗？',
+      aliases: ['更新会删掉登录状态吗', '更新会删登录状态吗', '更新删登录吗'],
+      a: '不会。更新只替换程序文件，不会删除 `data` / `.data` 里的登录态、设置、观看历史、收藏缓存和 `data/update.log`。'
+    },
+    {
+      q: '液态玻璃卡顿怎么办？',
+      aliases: ['液态玻璃卡顿怎么办', '液态玻璃卡顿', '液态玻璃卡'],
+      a: '设置 → 外观与材质，先降低玻璃柔化程度；还卡就关闭液态折射、镜面高光或彩色光斑。系统不支持 WebGL 时会自动回退静态玻璃。'
+    },
+    {
+      q: '为什么 Edge 缓存登录不了？',
+      aliases: ['为什么 Edge 缓存登录不了', 'edge 缓存登录不了', 'edge缓存登录不了'],
+      a: 'Chrome / Edge 127 及以上版本启用 v20 应用绑定加密，第三方进程无法直接解密 Cookie。改用扫码、密码、短信或官方网页登录；Firefox 使用独立数据库，可以正常扫描缓存。'
+    }
   ];
   var MAX_REQUEST_HISTORY = 6;
   var messages = [];
@@ -82,6 +110,23 @@
     });
   }
 
+  function normalizeFixedKey(text) {
+    return String(text || '').trim().toLowerCase().replace(/[？?！!。.,，\s]+/g, '');
+  }
+
+  function findFixedAnswer(text) {
+    var key = normalizeFixedKey(text);
+    if (!key) return '';
+    for (var i = 0; i < FIXED_ANSWERS.length; i++) {
+      var item = FIXED_ANSWERS[i];
+      if (normalizeFixedKey(item.q) === key) return item.a;
+      for (var j = 0; j < item.aliases.length; j++) {
+        if (normalizeFixedKey(item.aliases[j]) === key) return item.a;
+      }
+    }
+    return '';
+  }
+
   function loadMessages() {
     try {
       var raw = sessionStorage.getItem(STORAGE_KEY);
@@ -94,7 +139,8 @@
         return {
           role: item.role,
           content: item.content,
-          sources: item.role === 'assistant' ? normalizeSources(item.sources) : undefined
+          sources: item.role === 'assistant' ? normalizeSources(item.sources) : undefined,
+          fixed: item.role === 'assistant' ? !!item.fixed : undefined
         };
       }).slice(-16);
     } catch (e) {
@@ -113,13 +159,19 @@
     listEl.scrollTop = listEl.scrollHeight;
   }
 
-  function appendMessage(role, content, extraClass, sources) {
+  function appendMessage(role, content, extraClass, sources, isFixed) {
     var div = document.createElement('div');
     div.className = 'ai-chat-msg ' + (role === 'user' ? 'is-user' : 'is-assistant') + (extraClass ? ' ' + extraClass : '');
     if (role === 'user') {
       div.textContent = content;
     } else {
       div.innerHTML = formatAnswer(content);
+      if (isFixed) {
+        var fixedTag = document.createElement('span');
+        fixedTag.className = 'ai-chat-fixed-tag';
+        fixedTag.textContent = '固定回答';
+        div.insertBefore(fixedTag, div.firstChild);
+      }
       var sourceList = normalizeSources(sources);
       if (sourceList.length) {
         var block = document.createElement('div');
@@ -153,7 +205,7 @@
       saveMessages();
     }
     messages.forEach(function (item) {
-      appendMessage(item.role, item.content, '', item.sources);
+      appendMessage(item.role, item.content, '', item.sources, item.fixed);
     });
     updateSuggestions();
     scrollToBottom();
@@ -161,8 +213,7 @@
 
   function updateSuggestions() {
     if (!suggestionsEl) return;
-    var hasUserMessage = messages.some(function (item) { return item.role === 'user'; });
-    suggestionsEl.hidden = hasUserMessage || busy;
+    suggestionsEl.hidden = busy;
   }
 
   function setBusy(nextBusy) {
@@ -213,6 +264,21 @@
     var text = String(question || '').trim();
     if (!text || busy) return;
     if (text.length > 400) text = text.slice(0, 400);
+
+    var fixedAnswer = findFixedAnswer(text);
+    if (fixedAnswer) {
+      messages.push({ role: 'user', content: text });
+      messages.push({ role: 'assistant', content: fixedAnswer, fixed: true });
+      saveMessages();
+      appendMessage('user', text);
+      appendMessage('assistant', fixedAnswer, '', undefined, true);
+      updateSuggestions();
+      if (inputEl) {
+        inputEl.value = '';
+        resizeInput();
+      }
+      return;
+    }
 
     var requestHistory = messages
       .filter(function (item) { return item.content !== WELCOME; })
@@ -290,7 +356,7 @@
       '    <textarea class="ai-chat-input" rows="1" maxlength="400" placeholder="问一个关于 BiliPortable 的问题…" aria-label="输入问题"></textarea>',
       '    <button class="ai-chat-send" type="submit" aria-label="发送问题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5L21 3Z"/></svg></button>',
       '  </form>',
-      '  <p class="ai-chat-note">回答由 AI 结合官网文档和联网资料生成，仅供快速排查；以客户端内说明为准。</p>',
+      '  <p class="ai-chat-note">常见问题点「固定回答」直接查看；其余回答由 AI 结合官网文档和联网资料生成，仅供快速排查。</p>',
       '</section>'
     ].join('');
     document.body.appendChild(root);
@@ -303,6 +369,10 @@
     inputEl = root.querySelector('.ai-chat-input');
     sendEl = root.querySelector('.ai-chat-send');
 
+    var suggestionsLabel = document.createElement('span');
+    suggestionsLabel.className = 'ai-chat-suggestions-label';
+    suggestionsLabel.textContent = '固定回答';
+    suggestionsEl.appendChild(suggestionsLabel);
     SUGGESTIONS.forEach(function (text) {
       var btn = document.createElement('button');
       btn.type = 'button';
