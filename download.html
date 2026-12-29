@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>下载 — BiliPortable</title>
+  <meta name="description" content="BiliPortable 下载页：提供 Windows 10 / 11 x64 便携版下载；Android 版目前仍在内部测试中，暂不提供开放下载。">
+  <meta name="theme-color" content="#f2f6fd">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://3862242786-sudo.github.io/bili-portable-site/download.html">
+  <meta property="og:site_name" content="BiliPortable">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="下载 — BiliPortable">
+  <meta property="og:description" content="Windows 10 / 11 x64 便携版现已开放下载；Android 版目前仍在内部测试中，暂不提供开放下载。">
+  <meta property="og:url" content="https://3862242786-sudo.github.io/bili-portable-site/download.html">
+  <meta property="og:image" content="https://3862242786-sudo.github.io/bili-portable-site/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="下载 — BiliPortable">
+  <meta name="twitter:description" content="Windows 10 / 11 x64 便携版现已开放下载；Android 版目前仍在内部测试中，暂不提供开放下载。">
+  <meta name="twitter:image" content="https://3862242786-sudo.github.io/bili-portable-site/assets/og-cover.jpg">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/chat.css?v=20261228e">
+  <link rel="stylesheet" href="assets/safety.css?v=20261228g">
+  <script src="assets/chat.js?v=20261228e" defer></script>
+  <script src="assets/safety.js?v=20261228g" defer></script>
+  <style>
+    .download-platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 8px; }
+    .platform-card { border-radius: 28px; padding: 30px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; }
+    .platform-windows { background: linear-gradient(140deg, rgba(251,114,153,.16), var(--glass) 48%, rgba(127,113,238,.12)); }
+    .platform-android { background: linear-gradient(140deg, rgba(255,255,255,.42), var(--glass) 58%, rgba(0,174,236,.09)); }
+    html[data-theme="dark"] .platform-windows { background: linear-gradient(140deg, rgba(251,114,153,.14), var(--glass) 50%, rgba(127,113,238,.14)); }
+    html[data-theme="dark"] .platform-android { background: linear-gradient(140deg, rgba(55,198,244,.09), var(--glass) 58%, rgba(255,255,255,.03)); }
+    .platform-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .platform-icon { width: 54px; height: 54px; border-radius: 17px; display: inline-flex; align-items: center; justify-content: center; background: var(--pink-tint); color: var(--pink-deep); border: 1px solid rgba(251,114,153,.24); }
+    .platform-icon .icon { width: 27px; height: 27px; }
+    .platform-android .platform-icon { background: var(--blue-tint); color: var(--blue); border-color: rgba(0,174,236,.22); }
+    .platform-heading { min-width: 0; }
+    .platform-tag { display: block; font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; color: var(--faint); }
+    .platform-card h2 { margin: 3px 0 0; font-size: 25px; line-height: 1.15; letter-spacing: -.035em; }
+    .status-badge { margin-left: auto; align-self: flex-start; padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 750; color: var(--muted); background: var(--chip-bg); border: 1px solid var(--line-soft); }
+    .platform-card > p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .platform-meta { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .platform-meta li { position: relative; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .platform-meta li::before { content: ""; position: absolute; left: 0; top: .68em; width: 6px; height: 6px; border-radius: 999px; background: var(--pink); box-shadow: 0 0 0 3px rgba(251,114,153,.13); }
+    .platform-android .platform-meta li::before { background: var(--blue); box-shadow: 0 0 0 3px rgba(0,174,236,.12); }
+    .platform-actions { margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .platform-actions .btn { width: 100%; }
+    .btn-disabled, .btn[disabled] { background: rgba(120,130,150,.16); color: var(--faint); border: 1px solid var(--line-soft); box-shadow: none; cursor: not-allowed; filter: grayscale(1); }
+    .btn-disabled::after, .btn[disabled]::after { display: none; }
+    .btn-disabled:hover, .btn[disabled]:hover { transform: none; box-shadow: none; }
+    .platform-note { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--chip-bg); border: 1px solid var(--line-soft); color: var(--faint); font-size: 12px; line-height: 1.7; }
+    .download-platforms-note { margin: 18px auto 0; max-width: 760px; text-align: center; color: var(--faint); font-size: 12.5px; line-height: 1.8; }
+    .platform-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+    @media (max-width: 820px) {
+      .download-platforms { grid-template-columns: 1fr; }
+      .platform-card { padding: 22px 18px; border-radius: 22px; }
+      .platform-card h2 { font-size: 22px; }
+      .platform-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="ambient" aria-hidden="true">
+    <span class="blob blob-a"></span><span class="blob blob-b"></span><span class="blob blob-c"></span><span class="blob blob-d"></span>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell glass-pill">
+      <a class="brand" href="index.html" aria-label="BiliPortable 首页">
+        <img src="assets/logo.svg" alt="" width="38" height="38">
+        <span class="brand-text"><span class="brand-name">BiliPortable</span><span class="brand-sub">Liquid Glass Desktop</span></span>
+      </a>
+      <span class="ver-badge">v1.2.27</span>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="index.html#glass">液态玻璃</a>
+        <a href="index.html#features">功能</a>
+        <a href="changelog.html">更新日志</a>
+        <a href="docs.html">使用文档</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换到深色主题" title="切换到深色主题">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="assets/icons.svg#i-sun"></use></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="assets/icons.svg#i-moon"></use></svg>
+        </button>
+        <a class="btn btn-primary btn-sm nav-download active" href="download.html" aria-current="page">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-download"></use></svg>下载
+        </a>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开导航菜单" aria-controls="mobileNav" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav glass-panel" id="mobileNav" aria-label="移动端导航">
+      <a href="index.html">首页 <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow"></use></svg></a>
+      <a href="index.html#glass">液态玻璃 <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow"></use></svg></a>
+      <a href="index.html#features">功能 <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow"></use></svg></a>
+      <a href="changelog.html">更新日志 <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow"></use></svg></a>
+      <a href="docs.html">使用文档 <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow"></use></svg></a>
+      <a href="download.html" class="active">下载 <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow"></use></svg></a>
+      <a class="btn btn-primary" href="#windows">下载 Windows x64 便携版</a>
+    </nav>
+  </header>
+
+  <main class="site-main" id="main">
+    <div class="page-header">
+      <span class="kicker"><span class="kicker-dot"></span>DOWNLOAD</span>
+      <h1>下载 BiliPortable</h1>
+      <p>Windows 干净便携版已开放下载；Android 版目前仍在内部测试阶段，暂不提供开放下载。</p>
+    </div>
+
+    <section class="download-platforms" aria-label="选择下载平台">
+      <article class="platform-card platform-windows glass-panel" id="windows">
+        <div class="platform-top">
+          <span class="platform-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.6 10.6 4.5v6.9H3V5.6Zm8.6-1.25L21 3v8.4h-9.4V4.35ZM3 12.6h7.6v6.9L3 18.4v-5.8Zm8.6 0H21V21l-9.4-1.3v-7.1Z"/></svg>
+          </span>
+          <div class="platform-heading">
+            <span class="platform-tag">Windows</span>
+            <h2>Windows 便携版</h2>
+          </div>
+        </div>
+        <p>解压即用的第三方 B 站 Windows 桌面客户端，包含完整运行依赖与独立更新中心。</p>
+        <ul class="platform-meta">
+          <li><strong>仅适用于 64 位（X64）</strong>：Windows 10 / 11 x64，不支持 32 位或 ARM 版 Windows。</li>
+          <li>版本 v1.2.27 · 108.36 MB · 免安装，解压即用。</li>
+          <li>包含原生播放器、弹幕、私信互动、隐私模式与完整性校验。</li>
+        </ul>
+        <div class="platform-actions">
+          <a class="btn btn-primary btn-lg" href="https://aka.doubaocdn.com/s/hUZv6HMHM1" download>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-download"></use></svg>
+            下载 Windows x64 完整包
+          </a>
+        </div>
+        <p class="platform-note">下载后请解压整个文件夹，再双击 <code class="inline-code">BiliPortable.exe</code>。不要只复制 exe，程序还需要同目录资源文件夹。不适用于 32 位系统。</p>
+      </article>
+
+      <article class="platform-card platform-android glass-panel" id="android" aria-disabled="true">
+        <div class="platform-top">
+          <span class="platform-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9.5h10a1 1 0 0 1 1 1V16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-5.5a1 1 0 0 1 1-1Z"/><path d="m8.2 7.2-1-1.9M15.8 7.2l1-1.9M9.5 12.2h.01M14.5 12.2h.01M9.5 18v2.5M14.5 18v2.5"/></svg>
+          </span>
+          <div class="platform-heading">
+            <span class="platform-tag">Android</span>
+            <h2>Android 版</h2>
+          </div>
+          <span class="status-badge">内部测试中</span>
+        </div>
+        <p>安卓版目前还在内部测试中，暂不提供开放下载。</p>
+        <ul class="platform-meta">
+          <li>当前仅用于内部测试与自测，尚未对外开放安装包或下载入口。</li>
+          <li>正式开放时间将在官网更新日志中公布。</li>
+        </ul>
+        <div class="platform-actions">
+          <button class="btn btn-lg btn-disabled" type="button" disabled aria-disabled="true">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-lock"></use></svg>
+            暂不提供下载
+          </button>
+        </div>
+        <p class="platform-note">安卓版目前还在内部测试中，暂不提供开放下载。请不要从非官方渠道获取安装包。</p>
+      </article>
+    </section>
+
+    <p class="download-platforms-note">Windows 版为当前唯一开放下载的平台；Android 版开放时间请留意官网更新日志。</p>
+    <div class="platform-links">
+      <a class="btn btn-glass" href="docs.html">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-book"></use></svg>
+        阅读使用文档
+      </a>
+      <a class="btn btn-glass" href="changelog.html">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="assets/icons.svg#i-update"></use></svg>
+        查看更新日志
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-glass glass-panel">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img src="assets/logo.svg" alt="" width="38" height="38">
+            <span class="brand-text"><span class="brand-name">BiliPortable</span><span class="brand-sub">Liquid Glass Desktop</span></span>
+          </a>
+          <p>轻量、便携、可自更新的第三方 B 站桌面客户端。把高清播放、原生弹幕、私信互动与全局液态玻璃界面装进一个文件夹。</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>产品</h4>
+            <a href="index.html#glass">液态玻璃</a>
+            <a href="index.html#features">功能特性</a>
+            <a href="index.html#updates">更新中心</a>
+            <a href="download.html">下载</a>
+          </div>
+          <div class="footer-col">
+            <h4>资源</h4>
+            <a href="changelog.html">更新日志</a>
+            <a href="docs.html">使用文档</a>
+            <a href="index.html#faq">常见问题</a>
+            <a href="https://github.com/3862242786-sudo/bili-portable-site" rel="noopener">GitHub 仓库</a>
+            <a href="https://aka.doubaocdn.com/s/o8SoC5zWHY" download>更新中心 v2.0.2</a>
+          </div>
+          <div class="footer-col">
+            <h4>当前版本</h4>
+            <a href="https://aka.doubaocdn.com/s/hUZv6HMHM1" download>v1.2.27 完整便携包</a>
+            <a href="changelog.html">2026-12-27 发布</a>
+            <a href="docs.html#update">完整性校验说明</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 BiliPortable. 第三方非官方项目，与哔哩哔哩官方无关联。</span>
+        <span>Static site · GitHub Pages · 无追踪</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
